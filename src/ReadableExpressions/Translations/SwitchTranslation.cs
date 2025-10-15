@@ -31,6 +31,11 @@ internal class SwitchTranslation :
 
         for (var i = 0; ;)
         {
+            if (i == _casesCount)
+            {
+                break;
+            }
+
             var @case = switchStatement.Cases[i];
             var testValueCount = @case.TestValues.Count;
 
@@ -66,10 +71,6 @@ internal class SwitchTranslation :
 
             ++i;
 
-            if (i == _casesCount)
-            {
-                break;
-            }
         }
 
         _defaultCaseTranslation = 
@@ -113,6 +114,11 @@ internal class SwitchTranslation :
 
         for (var i = 0; ;)
         {
+            if (i == _casesCount)
+            {
+                break;
+            }
+
             var caseTestValueTranslations = _caseTestValueTranslations[i];
 
             for (int j = 0, l = caseTestValueTranslations.Length; ;)
